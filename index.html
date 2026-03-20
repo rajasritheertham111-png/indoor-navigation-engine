@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next-Gen Spatial Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Three.js and OrbitControls for 3D AR simulation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">Spatial<span>Intell</span></div>
+        <div class="nav-links">
+            <a href="#hero">Home</a>
+        </div>
+    </nav>
+
+    <!-- 1. Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1 class="headline">Next-Generation Spatial Intelligence: <br /><span>Beyond GPS.</span></h1>
+            <p class="sub-headline">Seamless transitions from outdoor coordinates to high-precision indoor navigation
+                using interactive sensor-fusion technology.</p>
+        </div>
+        <div class="hero-bg-grid"></div>
+    </section>
+
+    <!-- 2. Interactive Navigation Hub (The Tabs) -->
+    <section id="interactive-hub" class="hub-section">
+        <div class="container">
+            <div class="tab-container">
+                <button class="tab-btn active" data-target="path-finder">
+                    <div class="tab-text">Multi-Floor AR Routing</div>
+                </button>
+                <button class="tab-btn" data-target="live-demo">
+                    <div class="tab-text">Live Simulator</div>
+                </button>
+                <button class="tab-btn" data-target="fusion-dashboard">
+                    <div class="tab-text">Fusion Dashboard</div>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Area (Modules) -->
+    <div id="modules-wrapper">
+
+        <!-- Module A: Interactive 3D Building Layout Path Finder -->
+        <section id="path-finder" class="section module-section active-module">
+            <div class="container">
+                <div class="section-header">
+                    <h2>AR Multi-Floor Routing Engine</h2>
+                    <p>Navigate complex multi-level structures. Select locations across different floors; the system
+                        automatically integrates Elevator (Lift) usage for mathematically optimal 3D pathing.</p>
+                </div>
+
+                <div class="path-finder-layout">
+                    <div class="path-controls bento-card flex-col">
+                        <h3>Spatial Request</h3>
+                        <p class="subtitle mb-2">Drag to rotate the 3D building. Input your coordinates to calculate a
+                            multi-story route.</p>
+
+                        <div class="input-group mt-2">
+                            <label for="startNode">Start Location</label>
+                            <select id="startNode" class="node-select">
+                                <optgroup label="Ground Floor">
+                                    <option value="G1">Main Reception</option>
+                                    <option value="G2">Cafe</option>
+                                    <option value="G3">Security Checkpoint</option>
+                                    <option value="G4">Elevator (Ground)</option>
+                                    <option value="G5">Atrium</option>
+                                </optgroup>
+                                <optgroup label="First Floor (Corporate)">
+                                    <option value="F1">Elevator (1st Floor)</option>
+                                    <option value="F2">HR Department</option>
+                                    <option value="F3">Conference Room A</option>
+                                    <option value="F4">Marketing</option>
+                                    <option value="F5">Restrooms</option>
+                                </optgroup>
+                                <optgroup label="Second Floor (Tech)">
+                                    <option value="S1">Elevator (2nd Floor)</option>
+                                    <option value="S2">R&D Lab</option>
+                                    <option value="S3">Datacenter (Restricted)</option>
+                                    <option value="S4">QA Testing</option>
+                                    <option value="S5">Break Room</option>
+                                </optgroup>
+                                <optgroup label="Third Floor (Executive)">
+                                    <option value="T1">Elevator (3rd Floor)</option>
+                                    <option value="T2">Executive Suite</option>
+                                    <option value="T3">Boardroom</option>
+                                    <option value="T4">Legal department</option>
+                                    <option value="T5">Roof Access</option>
+                                </optgroup>
+                            </select>
+                        </div>
+
+                        <div class="input-group mt-2 mb-2">
+                            <label for="endNode">Final Destination</label>
+                            <select id="endNode" class="node-select">
+                                <optgroup label="Ground Floor">
+                                    <option value="G1">Main Reception</option>
+                                    <option value="G2">Cafe</option>
+                                    <option value="G3">Security Checkpoint</option>
+                                    <option value="G4">Elevator (Ground)</option>
+                                    <option value="G5" selected>Atrium</option>
+                                </optgroup>
+                                <optgroup label="First Floor (Corporate)">
+                                    <option value="F1">Elevator (1st Floor)</option>
+                                    <option value="F2">HR Department</option>
+                                    <option value="F3">Conference Room A</option>
+                                    <option value="F4">Marketing</option>
+                                    <option value="F5">Restrooms</option>
+                                </optgroup>
+                                <optgroup label="Second Floor (Tech)">
+                                    <option value="S1">Elevator (2nd Floor)</option>
+                                    <option value="S2">R&D Lab</option>
+                                    <option value="S3">Datacenter (Restricted)</option>
+                                    <option value="S4">QA Testing</option>
+                                    <option value="S5">Break Room</option>
+                                </optgroup>
+                                <optgroup label="Third Floor (Executive)">
+                                    <option value="T1">Elevator (3rd Floor)</option>
+                                    <option value="T2">Executive Suite</option>
+                                    <option value="T3">Boardroom</option>
+                                    <option value="T4">Legal department</option>
+                                    <option value="T5">Roof Access</option>
+                                </optgroup>
+                            </select>
+                        </div>
+
+                        <button id="calcRouteBtn" class="btn btn-primary w-100">Calculate 3D Path</button>
+
+                        <div class="stats-box display-box mt-3">
+                            <div class="stat-item"><span>Total Distance:</span> <strong id="routeDistVal"
+                                    class="text-lime">-- m</strong></div>
+                            <div class="stat-item"><span>Est. Duration:</span> <strong id="routeTimeVal"
+                                    class="text-lime">-- s</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="path-visual" style="border: 1px solid rgba(0, 68, 170, 0.5)">
+                        <div id="building3DContainer" style="width: 100%; height: 500px; cursor: grab;"
+                            aria-label="Interactive 3D building map"></div>
+                        <div
+                            style="position: absolute; top: 15px; left: 15px; background: rgba(0,0,0,0.6); padding: 5px 12px; border-radius: 10px; font-size: 0.8rem; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(5px);">
+                            <span style="color:#ccff00;">●</span> AR Mode Enabled
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Module B: Live Simulator (The Moving Dot Sensor Fusion Map) -->
+        <section id="live-demo" class="section module-section hidden-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Sensor Fusion Telemetry</h2>
+                    <p>Observe the multi-modal engine in real-time. Toggle layers to see how LiDAR, Wi-Fi RSSI, and IMU
+                        Dead Reckoning track a user dynamically through an indoor facility.</p>
+                </div>
+
+                <div class="demo-layout">
+                    <!-- Sidebar Controls -->
+                    <div class="demo-sidebar bento-card">
+                        <h3>Data Streams</h3>
+                        <p class="subtitle" style="margin-bottom: 1.5rem;">Select raw sensor inputs to visualize data.
+                        </p>
+
+                        <label class="toggle-row">
+                            <input type="checkbox" id="toggleLidar" checked>
+                            <span class="custom-checkbox"></span>
+                            <div class="toggle-text">
+                                <strong>LiDAR Point Cloud</strong>
+                                <span>Active ToF mapping pulses</span>
+                            </div>
+                        </label>
+                        <label class="toggle-row">
+                            <input type="checkbox" id="toggleWifi" checked>
+                            <span class="custom-checkbox"></span>
+                            <div class="toggle-text">
+                                <strong>Wi-Fi Heatmap</strong>
+                                <span>RSSI signal triangulation</span>
+                            </div>
+                        </label>
+                        <label class="toggle-row">
+                            <input type="checkbox" id="togglePdr" checked>
+                            <span class="custom-checkbox"></span>
+                            <div class="toggle-text">
+                                <strong>PDR Inertial Path</strong>
+                                <span>Accelerometer step tracking</span>
+                            </div>
+                        </label>
+
+                        <div class="divider"></div>
+
+                        <h3>Scenarios</h3>
+                        <div class="btn-group">
+                            <button class="btn btn-primary w-100" id="startDemoBtn">Start Live Navigation</button>
+                            <button class="btn btn-outline w-100" id="btnDrift">Simulate Sensor Drift</button>
+                        </div>
+
+                        <div class="stats-box mt-3">
+                            <div class="stat-item">
+                                <span>Status:</span>
+                                <span id="statStatus" class="target-val">Idle</span>
+                            </div>
+                            <div class="stat-item">
+                                <span>System Deviation:</span>
+                                <span id="statDrift" class="target-val text-lime">0.00m</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Canvas Simulator -->
+                    <div class="demo-visual">
+                        <canvas id="navCanvas" width="800" height="500"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Module C: The Fusion Dashboard (Bento Grid Mission Control) -->
+        <section id="fusion-dashboard" class="section module-section hidden-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>The Fusion Dashboard</h2>
+                    <p>Mission Control: Advanced Interactive Sub-routines.</p>
+                </div>
+
+                <div class="dashboard-bento">
+                    <!-- Large (2x2): LiDAR 3D Room -->
+                    <div class="dash-card span-2-2 flex-col">
+                        <div class="dash-header">
+                            <div
+                                style="display:flex; justify-content: space-between; align-items:flex-start; width: 100%;">
+                                <div>
+                                    <h3>Active ToF 3D Environment</h3>
+                                    <p class="subtitle">Drag to rotate the facility model.</p>
+                                </div>
+                                <button id="pingLidarBtn" class="btn btn-primary"
+                                    style="padding: 6px 14px; font-size: 0.75rem;">Emit Scan Pulse</button>
+                            </div>
+                            <div class="slider-group mt-2">
+                                <label>Scan Density: <strong id="lidarDensityVal"
+                                        class="text-lime">Medium</strong></label>
+                                <input type="range" id="lidarDensity" min="10" max="1000" value="500">
+                            </div>
+                        </div>
+                        <div id="lidarContainer" class="dash-visual fill-container"
+                            aria-label="Rotatable 3D LiDAR point cloud view"></div>
+                    </div>
+
+                    <!-- Wide (2x1): Obstacle Course -->
+                    <div class="dash-card span-2-1 flex-col">
+                        <div class="dash-header">
+                            <h3>Real-time Detour Rerouting Engine</h3>
+                            <p class="subtitle">Drag & Drop the "Restricted" icon onto the main hallway to seamlessly
+                                reroute the user.</p>
+                        </div>
+                        <div class="dash-visual split-view">
+                            <div class="drag-source">
+                                <div class="draggable-icon" draggable="true" id="obstacleIcon" title="Drag me!">⛔</div>
+                            </div>
+                            <div class="drop-target" id="obstacleMap">
+                                <canvas id="obstacleCanvas" width="400" height="150"
+                                    style="width:100%; height:100%; object-fit: contain;"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Wide (2x1): PDR Stride Monitor -->
+                    <div class="dash-card span-2-1 flex-col">
+                        <div class="dash-header">
+                            <h3>PDR Stride Monitor</h3>
+                            <p class="subtitle">Live IMU Step Detection waveform.</p>
+                            <div class="slider-group" style="margin-top: 5px;">
+                                <label>Subject Velocity: <strong id="pdrSpeedVal"
+                                        class="text-lime">Walking</strong></label>
+                                <input type="range" id="pdrSpeed" min="1" max="3" value="1" step="0.5">
+                            </div>
+                        </div>
+                        <div class="dash-visual pdr-graph-container">
+                            <div class="graph-stats">
+                                <span>Steps: <strong id="stepCount" class="text-lime">0</strong></span>
+                                <span>Heading: <strong id="headingVal" class="text-lime">0°</strong></span>
+                            </div>
+                            <canvas id="graphCanvas" width="500" height="120"
+                                style="width:100%; height:100%; object-fit: contain;"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Wide (2x1): Vision Match -->
+                    <div class="dash-card span-2-1 flex-col">
+                        <div class="dash-header">
+                            <h3>Image Feature-Matching</h3>
+                        </div>
+                        <div class="dash-visual" style="border: none; background: #010306;">
+                            <canvas id="visionCanvas" width="500" height="200"
+                                style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px; box-shadow: inset 0 0 20px rgba(0,0,0,0.8);"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Wide (2x1): System Health & Calibration -->
+                    <div class="dash-card span-2-1 flex-col">
+                        <div class="dash-header">
+                            <h3>Hardware Calibration Console</h3>
+                        </div>
+                        <div class="dash-visual flex-center"
+                            style="border: none; background: #010306; padding: 10px; gap: 20px; flex-direction: row; justify-content: space-evenly;">
+                            <div class="health-indicator mb-0">
+                                <div id="healthLight" class="health-light blinking"></div>
+                                <div>
+                                    <h4 style="margin:0; font-size:1rem;">Core Engine</h4>
+                                    <p id="healthStatusText" style="margin:0; font-size:0.85rem; color:#94a3b8;">Sensors
+                                        Active</p>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 10px; width: 60%;">
+                                <button id="calGyroBtn" class="btn btn-outline"
+                                    style="flex: 1; padding: 10px; font-size: 0.85rem;">Re-align Gyroscope</button>
+                                <button id="calWifiBtn" class="btn btn-outline"
+                                    style="flex: 1; padding: 10px; font-size: 0.85rem;">Flush Wi-Fi RSSI</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </div> <!-- End Modules Wrapper -->
+
+    <footer class="alt-bg">
+        <div class="container">
+            <p>&copy; 2026 SpatialIntell. Next-Generation Spatial Intelligence.</p>
+            <p class="developer-credit">Developed by Rajasri Theertham</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
